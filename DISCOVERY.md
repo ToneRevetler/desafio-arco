@@ -14,13 +14,27 @@ O Dynamics 365 Sales documenta a pesquisa em linguagem natural junto à grade e 
 
 O Odoo documenta o compartilhamento de uma visualização por link com filtros e agrupamentos. Ao abrir, os direitos do destinatário determinam os registros visíveis. A decisão adotada aqui foi compartilhar a definição da consulta e reaplicá-la com o perfil do destinatário. A demonstração usa a data fixa de 02/12/2026. [Odoo — Share search results](https://www.odoo.com/documentation/saas-19.3/applications/essentials/search.html#share-search-results)
 
-## Hipótese
+## Hipóteses
 
-Transformar uma solicitação cotidiana em critérios revisáveis pode reduzir erros de interpretação. Reutilizar os critérios por link pode evitar que cada pessoa reconstrua o filtro. Para o exercício, assume-se que o procedimento atual não oferece esse atalho. A pesquisa documental dá um precedente de design. Entrevistas e observação com usuários reais ainda estão pendentes.
+| Parte da proposta | Hipótese | Como avaliar |
+| --- | --- | --- |
+| Linguagem natural | Descrever e revisar o recorte permite chegar ao relatório correto com menos esforço. | Comparar o caminho atual com a proposta, observando acerto, tempo até o resultado correto, correções e ajuda necessária. |
+| Reutilização de filtros | Reabrir uma definição salva ou recebida evita reconstruir os mesmos critérios. | Comparar a reconstrução do recorte com sua reutilização e conferir os itens permitidos ao perfil de quem consulta. |
+| Sugestões recorrentes | Oferecer um comando pertinente ajuda a retomar uma tarefa habitual. | Comparar a retomada com e sem sugestão, registrando relevância, correções, descartes e esforço até o resultado correto. |
+
+Esses benefícios precisam ser avaliados separadamente. Ganhar tempo ao reabrir um filtro pronto não comprova um ganho da interpretação por IA. Para o exercício, assume-se que o procedimento atual não oferece esses atalhos. A pesquisa documental dá um precedente de design, mas não comprova essa ausência na Areco. Entrevistas e observação com usuários reais ainda estão pendentes.
 
 ## Como testar
 
-Dar a uma dupla a tarefa de localizar os itens atrasados da Aurora e passar o acompanhamento ao colega. Comparar o fluxo disponível hoje com o protótipo e alternar a ordem entre duplas. Observar se cada pessoa chega aos itens corretos para sua unidade, se distingue prazo vencido de pedido já entregue e se o destinatário consegue reabrir o filtro no dia seguinte sem instruções verbais. Medir tempo até o resultado correto, erros nos critérios e necessidade de reconstruir o filtro. Nenhum ganho de tempo ou de precisão foi medido até aqui.
+Definir o resultado esperado antes das sessões. Um cenário é obter o relatório de itens de todos os clientes com prazo de entrega vencido e saldo ainda a entregar. Na massa fictícia de 02/12/2026, o perfil analista deve encontrar **8041/01, 8043/01 e 8050/02**. O perfil leitor de Campinas deve encontrar apenas **8041/01**. Itens já entregues e itens cujo prazo ainda não venceu devem ficar fora desse recorte.
+
+Dar a analistas ou consultores tarefas equivalentes pelo caminho atual e pela proposta, alternando a ordem para reduzir o efeito de aprendizado. Medir desde a apresentação da tarefa até obter o relatório correto, incluindo escrever, revisar, corrigir e conferir os critérios. Registrar conclusão com os itens esperados, critérios omitidos ou acrescentados, reformulações e ajuda necessária. Pedir que a pessoa explique o recorte aplicado para observar se entendeu a proposta e consegue detectar uma interpretação incorreta.
+
+A comparação manual exige acesso ao fluxo atual funcionando em um ambiente de teste do ERP, com dados equivalentes. A consulta-base deste protótipo é somente leitura e não oferece uma referência manual válida para medir ganho de produtividade. A versão atual permite avaliar a compreensão e a usabilidade inicial do percurso. O vocabulário local e a latência simulada não medem a precisão nem o tempo de resposta de um modelo real.
+
+Para a reutilização, observar se a pessoa recupera os critérios sem reconstruí-los e chega ao recorte correto para seu perfil. O recebimento em outro dispositivo e a repetição no dia seguinte são **etapas futuras de validação**: o endereço curto atual depende do mesmo navegador e origem da aplicação, e a data de negócio é fixa. Para as sugestões, observar a retomada de uma tarefa recorrente com e sem o comando oferecido. O histórico fictício demonstra o comportamento proposto, sem comprovar aprendizado real de hábitos.
+
+Há evidência favorável quando a pessoa chega ao resultado correto com menos esforço, sem perder a compreensão dos critérios. Um percurso mais rápido com resultado incorreto aceito pela pessoa contraria a hipótese. O aumento de erros, correções ou ajuda necessária também exige rever a solução. Resultados equivalentes ou inconsistentes deixam a hipótese inconclusiva. Nenhum ganho de tempo, acerto ou produtividade foi medido até aqui.
 
 ## Recorte
 
@@ -35,3 +49,5 @@ Salvar um filtro nomeado e gerar seu link são ações explícitas. Aplicar tamb
 O endereço curto ilustrativo aponta para uma definição guardada no armazenamento local. Ao importá-lo no mesmo navegador e origem da aplicação, o protótipo recupera os critérios e reavalia os dados conforme o perfil e a data fixa de 02/12/2026. Geração, cópia e importação ficam no histórico local, com continuidade em memória durante a sessão se o armazenamento falhar. Essa reutilização dispensa uma nova interpretação pela IA. O avaliador que baixar o código pelo GitHub pode gerar os próprios links para testar esse percurso. O compartilhamento entre pessoas, em produção, exigiria um identificador resolvido pelo servidor, com autorização e possibilidade de revogação.
 
 A proposta limita a IA a consultas de leitura. Permissões e integridade dos dados ficam a cargo das regras do sistema. Investigar causas de bloqueio de um pedido individual, escrever SQL livre, automatizar ações no ERP e editar o layout de impressão exigiriam outras regras e outro contexto de uso. Esses pontos ficam para uma investigação posterior.
+
+O acompanhamento de pedidos ou itens por notificações também fica como evolução futura. Exige definir eventos, frequência, destinatários e permissões do acompanhamento. A decisão neste prazo é concluir a experiência de propor, revisar e reutilizar critérios antes de abrir essa outra frente.

@@ -2,11 +2,23 @@
 
 Protótipo de uma melhoria no relatório Carteira de Pedidos, para o desafio de Design Engineer da Areco. Um analista descreve os pedidos que quer acompanhar, revisa os critérios sugeridos e pode salvar ou compartilhar a definição do filtro.
 
+**Vídeo da apresentação** — pendente de gravação e inclusão do link. A apresentação terá até dez minutos.
+
+## Problema e proposta
+
+A pessoa considerada é uma analista comercial que precisa encontrar itens de pedidos com determinada condição de entrega. A hipótese é que montar e reconstruir esses critérios pode exigir esforço e produzir recortes diferentes entre colegas. O vídeo de referência mostra a estrutura do gerador, mas não comprova esse custo. A investigação realizada foi documental; entrevistas e observação de usuários ainda estão pendentes.
+
+A proposta acrescenta **Adaptar com IA** ao gerador existente. A pessoa descreve o recorte em linguagem natural, confere o que foi entendido e decide aplicar à consulta. Filtros salvos, links e sugestões apoiam a reutilização dos critérios. A interface reaproveita o fluxo do ERP apresentado na referência.
+
+O benefício esperado é chegar ao resultado correto com menos esforço, preservando a revisão humana. O plano de avaliação e os critérios para considerar a hipótese favorável, refutada ou inconclusiva estão no [DISCOVERY.md](./DISCOVERY.md#como-testar). Nenhum ganho de produtividade foi medido.
+
 ## Executar
 
 Use Node.js 22.13 ou superior. O projeto usa React, TypeScript, Tailwind CSS e Vite.
 
 ```sh
+git clone https://github.com/ToneRevetler/desafio-arco.git
+cd desafio-arco
 npm ci
 npm run dev
 ```
@@ -19,7 +31,7 @@ npm run build
 npm run preview
 ```
 
-O build gera `dist/index.html` com o JavaScript e o CSS incorporados. No pacote para demonstração, a cópia pronta está em `demonstracao.html`. Para disponibilizar o protótipo a outras pessoas, sirva o build em um endereço que elas possam acessar. Um endereço em localhost pertence à máquina que o abre.
+O build gera `dist/index.html` com o JavaScript e o CSS incorporados. Para disponibilizar o protótipo a outras pessoas, sirva o build em um endereço que elas possam acessar. Um endereço em localhost pertence à máquina que o abre.
 
 Para avaliar a partir do GitHub, baixe ou clone o repositório e execute os comandos acima. O avaliador pode gerar seus próprios filtros e links na aplicação local. Cada navegador mantém seus registros de demonstração. O funcionamento do endereço curto depende desse registro local, descrito em Permissões e persistência.
 
@@ -39,7 +51,7 @@ As abas, os dados da consulta, a grade de dependências, as condições e a posi
 
 ## Como a IA participa
 
-A interpretação de linguagem natural é simulada por regras locais. O interpretador reconhece um vocabulário limitado em português para cliente, atraso, saldo aberto e entregas nos próximos cinco dias. O protótipo dá retorno quando a solicitação excede esse vocabulário.
+A interpretação de linguagem natural é simulada por regras locais. O interpretador reconhece um vocabulário limitado em português para cliente, atraso, saldo a entregar e entregas nos próximos cinco dias. “Com saldo” e “com saldo a entregar” consideram a quantidade ainda pendente de entrega. O protótipo dá retorno quando a solicitação excede esse vocabulário.
 
 A lateral do chat inclui **Sugestões**, com um ícone de IA no mesmo tom roxo do botão **Adaptar com IA**. A interface mostra os comandos sugeridos. Para demonstrar a recorrência, o protótipo usa um histórico fictício de consultas nas quartas-feiras anteriores à data fixa. A recomendação considera o perfil, o dia da semana e pelo menos três datas distintas de uso nos últimos 28 dias. Selecionar o comando preenche a mensagem. A pessoa pode editá-la e enviar antes de conferir os critérios e decidir aplicar. Esse histórico fictício fica separado da auditoria das interações reais com o protótipo.
 
@@ -63,8 +75,18 @@ Um produto em produção exigiria autenticação, autorização no servidor a ca
 
 A hipótese, as limitações da pesquisa, as referências de Microsoft e Odoo e a proposta de teste estão em [DISCOVERY.md](./DISCOVERY.md).
 
-Foi usada IA como apoio à interpretação do desafio, à pesquisa de precedentes e à construção e revisão do código. A primeira alternativa pedia que a pessoa escolhesse entre a data do pedido e o prazo de entrega. A discussão mostrou que isso adicionava atrito quando a solicitação já dizia “pedidos atrasados”. A pesquisa final mostra os critérios derivados da frase junto dos itens encontrados. A pessoa pode reformular a frase antes de aplicar a pesquisa.
+## Uso de IA no desenvolvimento
+
+Foi usada IA como apoio à interpretação do desafio, à pesquisa de precedentes, à construção do protótipo e à revisão do código. O feedback sobre a experiência e a revisão do código levaram às seguintes correções:
+
+- Uma primeira alternativa mudava demais a interface do produto. A implementação foi refeita para reaproveitar a lista, as propriedades, as abas e os controles apresentados no vídeo de referência.
+- Outra alternativa pedia escolher entre a data do pedido e o prazo de entrega. Essa escolha adicionava atrito ao exemplo de pedidos atrasados. O fluxo passou a explicitar a interpretação em linguagem natural, permitindo revisão antes de aplicar.
+- A expressão “com saldo” era aceita sem ativar a condição de quantidade pendente. A interpretação foi corrigida e ganhou um teste de regressão que confere a explicação, os itens e o SQL gerado.
+
+Os testes cobrem interpretação, seleção de itens, permissões simuladas, links, sugestões e continuidade do histórico quando o armazenamento falha. O comando `npm run build` também verifica os tipos TypeScript.
+
+## Com mais tempo
 
 Com mais tempo, a primeira etapa seria observar analistas e consultores usando o relatório atual e testar o mesmo cenário manualmente e com a proposta. Uma integração real poderia receber do modelo uma regra estruturada, validá-la contra o catálogo de campos permitido e submetê-la ao gerador de consultas existente.
 
-**Vídeo da apresentação** — pendente de gravação pelo candidato.
+Acompanhar um pedido ou item e receber notificações de mudanças é uma possível evolução. Esse fluxo ficou fora do recorte porque exige definir eventos relevantes, frequência, canais e controles de acesso. A versão atual concentra a experiência na consulta e na reutilização de critérios.
