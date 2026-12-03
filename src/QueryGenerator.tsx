@@ -301,7 +301,7 @@ export function QueryGenerator({
                 </button>
                 {canEdit && (
                   <button className="q-button q-ai" onClick={onAI}>
-                    <Sparkles size={12} /> Adaptar com IA
+                    <Sparkles size={12} /> Pesquisar com IA
                   </button>
                 )}
               </div>

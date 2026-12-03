@@ -215,6 +215,7 @@
   opacity: 0.8;
 }
 .q-button.q-ai {
+  margin-left: auto;
   border-color: #9981b8;
   color: #633791;
   font-weight: 600;
