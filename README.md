@@ -77,16 +77,8 @@ A hipótese, as limitações da pesquisa, as referências de Microsoft e Odoo e 
 
 ## Uso de IA no desenvolvimento
 
-Foi usada IA como apoio à interpretação do desafio, à pesquisa de precedentes, à construção do protótipo e à revisão do código. O feedback sobre a experiência e a revisão do código levaram às seguintes correções:
-
-- Uma primeira alternativa mudava demais a interface do produto. A implementação foi refeita para reaproveitar a lista, as propriedades, as abas e os controles apresentados no vídeo de referência.
-- Outra alternativa pedia escolher entre a data do pedido e o prazo de entrega. Essa escolha adicionava atrito ao exemplo de pedidos atrasados. O fluxo passou a explicitar a interpretação em linguagem natural, permitindo revisão antes de aplicar.
-- A expressão “com saldo” era aceita sem ativar a condição de quantidade pendente. A interpretação foi corrigida e ganhou um teste de regressão que confere a explicação, os itens e o SQL gerado.
-
-Os testes cobrem interpretação, seleção de itens, permissões simuladas, links, sugestões e continuidade do histórico quando o armazenamento falha. O comando `npm run build` também verifica os tipos TypeScript.
+A IA foi usada para pesquisa, construção do protótipo em código, revisão do código e elaboração da documentação. Durante o processo, precisei corrigir desvios do foco do projeto, revisar adições não solicitadas e ajustar mudanças de design que se afastavam da referência do sistema, mantendo o escopo definido.
 
 ## Com mais tempo
 
-Com mais tempo, a primeira etapa seria observar analistas e consultores usando o relatório atual e testar o mesmo cenário manualmente e com a proposta. Uma integração real poderia receber do modelo uma regra estruturada, validá-la contra o catálogo de campos permitido e submetê-la ao gerador de consultas existente.
-
-Acompanhar um pedido ou item e receber notificações de mudanças é uma possível evolução. Esse fluxo ficou fora do recorte porque exige definir eventos relevantes, frequência, canais e controles de acesso. A versão atual concentra a experiência na consulta e na reutilização de critérios.
+Incluiria um botão para acompanhar pedidos. Um agente com mais autonomia poderia consultar o andamento, identificar em qual etapa o pedido parou, apontar pendências e sinalizar possíveis riscos de atraso. Também poderia investigar os motivos dessas paradas e reunir informações para contextualizar a situação antes de encaminhá-la à pessoa responsável.
