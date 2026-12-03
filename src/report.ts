@@ -192,7 +192,7 @@ export function suggest(text: string): Suggestion {
     return {
       error: 'Para pesquisar um período nesta demonstração, use “atrasados” ou “próximos 5 dias”.',
     }
-  const pending = /\b(pendentes?|abert[oa]s?|por entregar|a entregar)\b/.test(sentence)
+  const pending = /\b(pendentes?|abert[oa]s?|por entregar|a entregar|com saldo)\b/.test(sentence)
   if (!late && !next && !pending && !named.length)
     return { error: 'Quais pedidos você quer encontrar? Experimente “mostre os pedidos atrasados”.' }
   return {

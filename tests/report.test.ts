@@ -10,6 +10,7 @@ import {
   readHash,
   selectItems,
   shareHash,
+  sqlFor,
   suggest,
   type Rule,
 } from '../src/report.ts'
@@ -28,6 +29,31 @@ test('a proposta explica o prazo da entrega e conserva apenas os critérios da r
 test('a frase do desafio produz critérios explícitos, inclusive com um erro comum', () => {
   for (const phrase of [defaultPrompt, 'Pedidos atrazados da Aurora', 'Pedidos da Aurora em atraso']) {
     assert.deepEqual(suggest(phrase), { rule: overdue })
+  }
+})
+test('com saldo exige quantidade a entregar na interpretação, nos itens e no SQL', () => {
+  const expected: Rule = { client: 'Aurora', due: 'any', pending: true }
+  for (const phrase of [
+    'Pedidos da Aurora com saldo',
+    'Pedidos da Aurora ainda com saldo',
+    'Pedidos da Aurora com saldo a entregar',
+    'PEDIDOS DA AURORA COM SALDO.',
+  ]) {
+    const result = suggest(phrase)
+    assert.deepEqual(result, { rule: expected })
+    assert.ok('rule' in result)
+    const rows = selectItems(result.rule, 'ana', dates[0])
+    assert.equal(rows.length, 4)
+    assert.ok(rows.every((item) => item.balance > 0))
+    assert.ok(!rows.some((item) => item.order === '8063' && item.item === '02'))
+    assert.match(describeQuery(result.rule, dates[0]), /ainda têm saldo a entregar/)
+    assert.match(sqlFor(result.rule), /Item\.QtdSaldo > 0/)
+  }
+  assert.deepEqual(suggest('Pedidos com saldo'), {
+    rule: { ...expected, client: 'Todos' },
+  })
+  for (const phrase of ['Pedidos sem saldo', 'Pedidos com saldo zero', 'Pedidos com saldo financeiro']) {
+    assert.ok('error' in suggest(phrase))
   }
 })
 test('pedidos não suportados e condições contraditórias exigem correção', () => {
